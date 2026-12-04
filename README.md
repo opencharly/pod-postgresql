@@ -52,8 +52,7 @@ Consumers such as `pod-immich` override `POSTGRES_USER` / `POSTGRES_DB`; the
 
 - `charly.yml` — the `postgresql:` candy entity (description, `require`,
   `distro`, `env`, `port`, `volume`, `service`, `plan`) plus its `skill:` entity.
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
-- `CHANGELOG/` — per-CalVer history.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — this user overview.
 
 ## Related
