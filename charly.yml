@@ -35,11 +35,13 @@ postgresql:
         env:
             PGDATA: "~/.postgresql/data"
             POSTGRES_HOST_AUTH_METHOD: "scram-sha-256"
-        port:
-            - 5432
-        volume:
-            - name: pgdata
-              path: "~/.postgresql/data"
+        provide:
+            endpoint:
+                port-5432: {port: 5432}
+        mount:
+            pgdata:
+                path: "~/.postgresql/data"
+                lease: exclusive
         service:
             - name: postgresql
               exec: /usr/local/bin/postgresql-entrypoint.sh
